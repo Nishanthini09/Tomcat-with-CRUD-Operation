@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Employee Dashboard</title>
+    <script>
+        function showForm(option) {
+            document.getElementById('addForm').style.display = 'none';
+            document.getElementById('getForm').style.display = 'none';
+            document.getElementById('updateForm').style.display = 'none';
+            document.getElementById('deleteForm').style.display = 'none';
+
+            if(option === 'add') document.getElementById('addForm').style.display = 'block';
+            if(option === 'get') document.getElementById('getForm').style.display = 'block';
+            if(option === 'update') document.getElementById('updateForm').style.display = 'block';
+            if(option === 'delete') document.getElementById('deleteForm').style.display = 'block';
+        }
+    </script>
+</head>
+<body>
+<h2>Employee Operations</h2>
+<button onclick="showForm('add')">Add Employee</button>
+<button onclick="showForm('get')">Get Employee</button>
+<button onclick="showForm('update')">Update Employee</button>
+<button onclick="showForm('delete')">Delete Employee</button>
+<button onclick="location.href='logout'">Logout</button>
+
+<hr>
+
+<form id="addForm" action="employee/create" method="post" style="display:none">
+    <h3>Add Employee</h3>
+    Name: <input type="text" name="name" required><br>
+    Email: <input type="email" name="email" required><br>
+    Phone: <input type="text" name="phone"><br>
+    Department: <input type="text" name="department"><br>
+    Salary: <input type="number" name="salary" step="0.01"><br>
+    <input type="submit" value="Create">
+</form>
+
+<form id="getForm" action="employee/get" method="get" style="display:none">
+    <h3>Get Employee</h3>
+    Employee ID: <input type="number" name="id"><br>
+    <input type="submit" value="Get">
+</form>
+
+<form id="updateForm" action="employee/update" method="post" style="display:none">
+    <h3>Update Employee</h3>
+    Employee ID: <input type="number" name="id" required><br>
+    New Phone: <input type="text" name="phone"><br>
+    New Department: <input type="text" name="department"><br>
+    <input type="submit" value="Update">
+</form>
+
+<form id="deleteForm" action="employee/delete" method="post" style="display:none">
+    <h3>Delete Employee</h3>
+    Employee ID: <input type="number" name="id" required><br>
+    <input type="submit" value="Delete">
+</form>
+
+</body>
+</html>
